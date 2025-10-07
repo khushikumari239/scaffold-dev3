@@ -1,4 +1,4 @@
-//SPDX-License-Identifier: MIT
+ //SPDX-License-Identifier: MIT
 pragma solidity >=0.8.0 <0.9.0;
 
 // Useful for debugging. Remove when deploying to a live network.
@@ -15,6 +15,8 @@ import "hardhat/console.sol";
 contract YourContract {
     // State Variables
     address public immutable owner;
+    address public  boss;
+
     string public greeting = "Building Unstoppable Apps!!!";
     bool public premium = false;
     uint256 public totalCounter = 0;
@@ -60,6 +62,9 @@ contract YourContract {
 
         // emit: keyword used to trigger an event
         emit GreetingChange(msg.sender, _newGreeting, msg.value > 0, msg.value);
+    }
+    function setBoss(address _boss) public {
+        boss = _boss;
     }
 
     /**
